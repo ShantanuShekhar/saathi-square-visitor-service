@@ -1,0 +1,52 @@
+-- Visitor Service Database Schema
+-- Version: 1.0
+-- Date: 2025-01-21
+
+-- Create visitor table
+CREATE TABLE IF NOT EXISTS visitor (
+    visitor_id VARCHAR(36) PRIMARY KEY,
+    visitor_code VARCHAR(50) NOT NULL UNIQUE,
+    visitor_name VARCHAR(100) NOT NULL,
+    phone_number VARCHAR(20) NOT NULL,
+    email VARCHAR(100),
+    id_type VARCHAR(50),
+    id_number VARCHAR(50),
+    id_proof_url TEXT,
+    photo_url TEXT,
+    visitor_type VARCHAR(50) NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'PENDING',
+    society_id VARCHAR(36) NOT NULL,
+    flat_id VARCHAR(36),
+    host_id VARCHAR(36) NOT NULL,
+    created_by VARCHAR(36),
+    purpose VARCHAR(200),
+    expected_arrival_time TIMESTAMP NOT NULL,
+    expected_departure_time TIMESTAMP NULL,
+    actual_arrival_time TIMESTAMP NULL,
+    actual_departure_time TIMESTAMP NULL,
+    vehicle_number VARCHAR(20),
+    vehicle_type VARCHAR(50),
+    number_of_visitors INT NOT NULL DEFAULT 1,
+    is_pre_approved BOOLEAN NOT NULL DEFAULT FALSE,
+    is_recurring BOOLEAN NOT NULL DEFAULT FALSE,
+    qr_code TEXT,
+    gate_pass_number VARCHAR(50) UNIQUE,
+    checked_in_by VARCHAR(36),
+    checked_out_by VARCHAR(36),
+    remarks TEXT,
+    rejection_reason TEXT,
+    is_deleted BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_visitor_code (visitor_code),
+    INDEX idx_visitor_gate_pass (gate_pass_number),
+    INDEX idx_visitor_society_id (society_id),
+    INDEX idx_visitor_host_id (host_id),
+    INDEX idx_visitor_flat_id (flat_id),
+    INDEX idx_visitor_status (status),
+    INDEX idx_visitor_type (visitor_type),
+    INDEX idx_visitor_society_status_deleted (society_id, status, is_deleted),
+    INDEX idx_visitor_expected_arrival (expected_arrival_time DESC),
+    INDEX idx_visitor_checked_in (society_id, status, actual_departure_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
